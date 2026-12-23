@@ -1,0 +1,58 @@
+name: Attach verified installer to draft release
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful Desktop checks run on main
+        required: true
+        type: string
+      tag:
+        description: Existing draft release tag (vX.Y.Z)
+        required: true
+        type: string
+      sha256:
+        description: Expected SHA-256 of the tested EXE
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: write
+jobs:
+  attach:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TAG: ${{ inputs.tag }}
+      RUN: ${{ inputs.run_id }}
+      EXPECTED: ${{ inputs.sha256 }}
+    steps:
+      - name: Validate build and release provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN" =~ ^[0-9]+$ && "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
+          commit=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '
+            select(.conclusion=="success" and .head_branch=="main" and .event=="workflow_dispatch"
+              and .path==".github/workflows/desktop.yml") | .head_sha')
+          [[ -n "$commit" ]]
+          target=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json targetCommitish,isDraft --jq 'select(.isDraft)|.targetCommitish')
+          [[ "$commit" == "$target" ]]
+      - uses: actions/download-artifact@v5
+        with:
+          name: Clutch-x64-unsigned
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run_id }}
+          path: installer
+      - name: Verify and attach without publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd installer
+          exe="Clutch-${TAG#v}-x64-Setup.exe"
+          [[ -f "$exe" && ! -L "$exe" && ! -e SHA256SUMS.txt && ! -L SHA256SUMS.txt ]]
+          printf '%s  %s\n' "$EXPECTED" "$exe" >SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+          gh release upload "$TAG" "$exe" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY"
