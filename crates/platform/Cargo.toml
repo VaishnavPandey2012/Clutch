@@ -1,0 +1,21 @@
+[package]
+name = "clutch-platform"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+global-hotkey = "0.11"
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }
+
+[target.'cfg(windows)'.dependencies]
+# Use the same projection as sysinfo.
+windows = { version = "0.62", features = [
+    "Media_Control", "Win32_UI_WindowsAndMessaging",
+    "Win32_System_Diagnostics_ToolHelp", "Win32_System_WinRT",
+] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["NSRunningApplication", "NSWorkspace", "libc"] }

@@ -1,0 +1,11 @@
+/target/
+/dist/
+/artifacts/
+.DS_Store
+*.sqlite*
+*.db
+*.db-*
+*.log
+.env
+*.pfx
+*.p12
