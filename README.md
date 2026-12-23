@@ -4,9 +4,11 @@
 
 [Windows x64 installer](https://github.com/VaishnavPandey2012/Clutch/releases/download/v0.1.0/Clutch-0.1.0-x64-Setup.exe) · [Release and SHA-256](https://github.com/VaishnavPandey2012/Clutch/releases/tag/v0.1.0) · [Architecture and verification](docs/engineering.md)
 
-This is an unsigned **0.1.0 preview**. Its Windows installer was cross-built on Linux. Native Windows and macOS testing is still required. Windows may display an unknown publisher warning. Check the SHA-256 against the release before installing.
+This is an unsigned **0.1.0 preview**. The [native CI run](https://github.com/VaishnavPandey2012/Clutch/actions/runs/51370962727) passed on Windows, macOS and Linux. Windows verified install, upgrade and removal. Live game testing on Windows and macOS remains open. Windows may display an unknown publisher warning. Check the SHA-256 against the release before installing.
 
 ![Clutch overview on a Linux test desktop](docs/overview.png)
+
+The app requires an OpenGL-capable graphics driver. If Windows reports a missing VCRUNTIME140.dll, use the [official Microsoft Visual C++ x64 redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe).
 
 ## Play without interruptions
 

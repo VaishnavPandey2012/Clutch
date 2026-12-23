@@ -25,13 +25,15 @@ The data folder shown in Settings contains the unencrypted SQLite database and i
 
 ## Verification and release gates
 
-The initial release was built using Rust 1.100.1 on Linux. The Windows build used the x86_64-pc-windows-gnullvm target, LLVM-MinGW and NSIS 3.13. The setup bootstrapper is 32-bit NSIS and installs the x64 GUI executable on compatible x64 Windows machines. The binary, license and notices were extracted and compared byte for byte with the inputs. No signing key was supplied.
+The [release CI run](https://github.com/VaishnavPandey2012/Clutch/actions/runs/51370962727) built the distributed installer on Windows x64 with MSVC and NSIS. Installation, upgrade and uninstall passed. Tests passed on Windows (18), macOS (17) and Linux (18). The live process test is specific to Windows and Linux. The macOS app was bundled and ad hoc signed.
+
+A separate cross-build using Rust 1.100.1 on Linux used the x86_64-pc-windows-gnullvm target, LLVM-MinGW and NSIS 3.13. The setup bootstrapper is 32-bit NSIS and installs the x64 GUI executable on compatible x64 Windows machines. The binary, license and notices were extracted and compared byte for byte with the inputs. No signing key was supplied.
 
 Linux checks covered formatting, Clippy, workspace tests, launching the native app, a manual session with Lock In, process-driven start and stop, a recap and both overlays. A separate X11 test window kept keyboard focus before, during and after Hide Mode and received clicks through the strip. Tests exercised default and customized readings and positions. Linux checks cannot certify Windows or macOS window behavior.
 
 Before distribution outside the test group:
 
-1. Run the native build matrix and the clean Windows install test. Launch on Windows 10/11 and Apple Silicon, then Intel macOS. Confirm shortcut conflicts, denied Automation access and missing players are recoverable.
+1. Keep the native build matrix and Windows install test green. Launch on Windows 10/11 and Apple Silicon, then Intel macOS. Confirm shortcut conflicts, denied Automation access and missing players are recoverable.
 2. Try an actual windowed and borderless game. Check keyboard focus, click-through, minimize/restore, Escape, Alt-Tab, multiple monitors, display scale and suspend. Check OS screen readers, controller navigation and keyboard-only operation. Test integrated and discrete GPUs. Expect exclusive fullscreen to need a fallback.
 3. Measure idle and active CPU, GPU use, working set, startup and overlay latency on representative hardware. The build machine is unsuitable for product performance claims. Audit dependencies and third-party notices before shipping. Obtain a Windows signing identity, macOS Developer ID and notarization, and review naming and privacy terms.
 
