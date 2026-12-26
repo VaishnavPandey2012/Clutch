@@ -2,9 +2,9 @@
 
 **Lock In. Play Better.** A local gaming companion built in Rust for Windows and macOS.
 
-[Windows x64 installer](https://github.com/VaishnavPandey2012/Clutch/releases/download/v0.1.0/Clutch-0.1.0-x64-Setup.exe) · [Release and SHA-256](https://github.com/VaishnavPandey2012/Clutch/releases/tag/v0.1.0) · [Architecture and verification](docs/engineering.md)
+[Windows x64 preview and download](https://vaishnavpandey.dev/projects/clutch/) · [Verify SHA-256](https://vaishnavpandey.dev/downloads/clutch-checksums.txt) · [Architecture and verification](docs/engineering.md)
 
-This is an unsigned **0.1.0 preview**. The [native CI run](https://github.com/VaishnavPandey2012/Clutch/actions/runs/51370962727) passed on Windows, macOS and Linux. Windows verified install, upgrade and removal. Live game testing on Windows and macOS remains open. Windows may display an unknown publisher warning. Check the SHA-256 against the release before installing.
+This is an unsigned **0.1.0 preview**. The [native CI run](https://github.com/VaishnavPandey2012/Clutch/actions/runs/51370962727) passed on Windows, macOS and Linux. Windows verified install, upgrade and removal. Live game testing on Windows and macOS remains open. Windows may display an unknown publisher warning. Check the installer’s SHA-256 against the linked checksum file before installing.
 
 ![Clutch overview on a Linux test desktop](docs/overview.png)
 
